@@ -1,0 +1,8 @@
+model,source,shop_matched,reference,days,players,team_days,observed_other_days,no_event_days
+later_mod_buy,round_team_max,False,all,13705,1166,4614,4790,4301
+later_matched_mod_buy,round_team_max,True,all,13635,1163,4551,4786,4298
+later_split_mod_buy,round_team_max,True,separate,13635,1163,4551,4786,4298
+later_observed_mod_buy,round_team_max,True,observed,9337,1067,4551,4786,0
+later_stage_mod_buy,stage_team_max,True,all,13635,1163,4548,4128,4959
+later_stage_split_mod_buy,stage_team_max,True,separate,13635,1163,4548,4128,4959
+later_stage_observed_mod_buy,stage_team_max,True,observed,8676,1040,4548,4128,0

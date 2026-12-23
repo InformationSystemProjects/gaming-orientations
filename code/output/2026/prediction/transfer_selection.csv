@@ -1,0 +1,141 @@
+representation,fold,learner,selected,inner_rmse
+A/C,1,ridge,False,4.576505868015339
+A/C,1,ridge_interactions,False,4.271094777159201
+A/C,1,two_part,False,4.514015617469283
+A/C,1,two_part_interactions,True,4.266814516348649
+A/C,2,ridge,False,4.5404767868904
+A/C,2,ridge_interactions,False,4.226025183376089
+A/C,2,two_part,False,4.4820377389319
+A/C,2,two_part_interactions,True,4.223671308710044
+A/C,3,ridge,False,4.558320304668579
+A/C,3,ridge_interactions,False,4.253518648092368
+A/C,3,two_part,False,4.499306330665006
+A/C,3,two_part_interactions,True,4.2494313533529695
+A/C,4,ridge,False,4.552886371001287
+A/C,4,ridge_interactions,False,4.2023129274806115
+A/C,4,two_part,False,4.486575738077191
+A/C,4,two_part_interactions,True,4.1997985241245175
+A/C,5,ridge,False,4.5237755618798206
+A/C,5,ridge_interactions,False,4.1797421923375975
+A/C,5,two_part,False,4.459795277153482
+A/C,5,two_part_interactions,True,4.173346649625977
+DD-PCA-2,1,ridge,False,4.17499977136838
+DD-PCA-2,1,ridge_interactions,False,4.077037717572644
+DD-PCA-2,1,two_part,False,4.131782741334354
+DD-PCA-2,1,two_part_interactions,True,4.06825133032545
+DD-PCA-2,2,ridge,False,4.110792344819683
+DD-PCA-2,2,ridge_interactions,False,4.030220365149247
+DD-PCA-2,2,two_part,False,4.033344183676893
+DD-PCA-2,2,two_part_interactions,True,4.018545850019497
+DD-PCA-2,3,ridge,False,4.134276359839951
+DD-PCA-2,3,ridge_interactions,False,4.03908115977641
+DD-PCA-2,3,two_part,False,4.10103834908038
+DD-PCA-2,3,two_part_interactions,True,4.030941480326739
+DD-PCA-2,4,ridge,False,4.122108733450685
+DD-PCA-2,4,ridge_interactions,False,4.01368179175445
+DD-PCA-2,4,two_part,False,4.063392585739278
+DD-PCA-2,4,two_part_interactions,True,3.994232309612013
+DD-PCA-2,5,ridge,False,4.077706028354883
+DD-PCA-2,5,ridge_interactions,False,3.965421642712712
+DD-PCA-2,5,two_part,False,4.024319118507749
+DD-PCA-2,5,two_part_interactions,True,3.9534851345723867
+History only,1,ridge,False,4.587048036327531
+History only,1,ridge_interactions,False,4.279341142347742
+History only,1,two_part,False,4.521571231008265
+History only,1,two_part_interactions,True,4.2777035639755
+History only,2,ridge,False,4.562546557220695
+History only,2,ridge_interactions,False,4.235515228778862
+History only,2,two_part,False,4.499328727457615
+History only,2,two_part_interactions,True,4.231852810968778
+History only,3,ridge,False,4.57502542626412
+History only,3,ridge_interactions,False,4.264358422090269
+History only,3,two_part,False,4.512607804903794
+History only,3,two_part_interactions,True,4.261978591110055
+History only,4,ridge,False,4.572045567804624
+History only,4,ridge_interactions,False,4.216339347036182
+History only,4,two_part,False,4.501603148055759
+History only,4,two_part_interactions,True,4.213542201150143
+History only,5,ridge,False,4.546223493492562
+History only,5,ridge_interactions,False,4.19717870375471
+History only,5,two_part,False,4.479038195335579
+History only,5,two_part_interactions,True,4.192887341024577
+A/C + native history,1,ridge,False,4.212670092116345
+A/C + native history,1,ridge_interactions,True,3.9773483143969233
+A/C + native history,1,two_part,False,4.183131008549577
+A/C + native history,1,two_part_interactions,False,3.984386842646932
+A/C + native history,2,ridge,False,4.160458496646623
+A/C + native history,2,ridge_interactions,True,3.9355877419900125
+A/C + native history,2,two_part,False,4.133738603686852
+A/C + native history,2,two_part_interactions,False,3.9428937400446533
+A/C + native history,3,ridge,False,4.196974377081652
+A/C + native history,3,ridge_interactions,True,3.9631580284838828
+A/C + native history,3,two_part,False,4.169798732818507
+A/C + native history,3,two_part_interactions,False,3.9707405466235683
+A/C + native history,4,ridge,False,4.185855910990363
+A/C + native history,4,ridge_interactions,True,3.9342368724884245
+A/C + native history,4,two_part,False,4.157976092826433
+A/C + native history,4,two_part_interactions,False,3.941876350040427
+A/C + native history,5,ridge,False,4.176625400770047
+A/C + native history,5,ridge_interactions,True,3.9058203812474837
+A/C + native history,5,two_part,False,4.1468496030132815
+A/C + native history,5,two_part_interactions,False,3.9151434581468205
+DD-PCA-2 + native history,1,ridge,False,3.998527569357037
+DD-PCA-2 + native history,1,ridge_interactions,False,3.937661776174944
+DD-PCA-2 + native history,1,two_part,False,3.987162145524912
+DD-PCA-2 + native history,1,two_part_interactions,True,3.9161006131479716
+DD-PCA-2 + native history,2,ridge,False,3.930155256744632
+DD-PCA-2 + native history,2,ridge_interactions,False,3.8770328653614037
+DD-PCA-2 + native history,2,two_part,False,3.90158760500247
+DD-PCA-2 + native history,2,two_part_interactions,True,3.8725146555400443
+DD-PCA-2 + native history,3,ridge,False,3.9725592311559033
+DD-PCA-2 + native history,3,ridge_interactions,False,3.9277099606299384
+DD-PCA-2 + native history,3,two_part,False,3.9688631678886668
+DD-PCA-2 + native history,3,two_part_interactions,True,3.8951680577540255
+DD-PCA-2 + native history,4,ridge,False,3.95296821172096
+DD-PCA-2 + native history,4,ridge_interactions,False,3.8691876247640895
+DD-PCA-2 + native history,4,two_part,False,3.93783680404578
+DD-PCA-2 + native history,4,two_part_interactions,True,3.8660044592210023
+DD-PCA-2 + native history,5,ridge,False,3.921508301497617
+DD-PCA-2 + native history,5,ridge_interactions,False,3.849914711887508
+DD-PCA-2 + native history,5,two_part,False,3.9059629334679444
+DD-PCA-2 + native history,5,two_part_interactions,True,3.8286479007213012
+Native history only,1,ridge,False,4.210433013233954
+Native history only,1,ridge_interactions,True,3.9843345665148218
+Native history only,1,two_part,False,4.181158851737128
+Native history only,1,two_part_interactions,False,3.9934316478948393
+Native history only,2,ridge,False,4.159329529927413
+Native history only,2,ridge_interactions,True,3.938216928886165
+Native history only,2,two_part,False,4.132083580889965
+Native history only,2,two_part_interactions,False,3.9471063117953684
+Native history only,3,ridge,False,4.19585695100539
+Native history only,3,ridge_interactions,True,3.9676205360733388
+Native history only,3,two_part,False,4.168602637270418
+Native history only,3,two_part_interactions,False,3.9772029695736393
+Native history only,4,ridge,False,4.184521819367888
+Native history only,4,ridge_interactions,True,3.9419737416796043
+Native history only,4,two_part,False,4.157316835990578
+Native history only,4,two_part_interactions,False,3.9521335854309254
+Native history only,5,ridge,False,4.1750580751395665
+Native history only,5,ridge_interactions,True,3.913146574281598
+Native history only,5,two_part,False,4.145939917377018
+Native history only,5,two_part_interactions,False,3.924292447204957
+A/C + DD-PCA-2 + native history,1,ridge,False,3.9916666718503064
+A/C + DD-PCA-2 + native history,1,ridge_interactions,False,3.918225984060141
+A/C + DD-PCA-2 + native history,1,two_part,False,3.972007732116146
+A/C + DD-PCA-2 + native history,1,two_part_interactions,True,3.900636145317892
+A/C + DD-PCA-2 + native history,2,ridge,False,3.9247480065481524
+A/C + DD-PCA-2 + native history,2,ridge_interactions,False,3.863433342082332
+A/C + DD-PCA-2 + native history,2,two_part,False,3.8872231588066586
+A/C + DD-PCA-2 + native history,2,two_part_interactions,True,3.856075949686502
+A/C + DD-PCA-2 + native history,3,ridge,False,3.9636830593526176
+A/C + DD-PCA-2 + native history,3,ridge_interactions,False,3.9079539373402676
+A/C + DD-PCA-2 + native history,3,two_part,False,3.953407211612646
+A/C + DD-PCA-2 + native history,3,two_part_interactions,True,3.875807193422428
+A/C + DD-PCA-2 + native history,4,ridge,False,3.94478667204611
+A/C + DD-PCA-2 + native history,4,ridge_interactions,False,3.854719989600038
+A/C + DD-PCA-2 + native history,4,two_part,False,3.920086750791423
+A/C + DD-PCA-2 + native history,4,two_part_interactions,True,3.8498395395364686
+A/C + DD-PCA-2 + native history,5,ridge,False,3.914984756363481
+A/C + DD-PCA-2 + native history,5,ridge_interactions,False,3.8312182621659594
+A/C + DD-PCA-2 + native history,5,two_part,False,3.893662066676696
+A/C + DD-PCA-2 + native history,5,two_part_interactions,True,3.812113731969556

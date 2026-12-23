@@ -1,0 +1,5 @@
+rules,score,n,same_trait_r,episode_score_correlation
+rules.xlsx,AgenticBeh,414,0.027309097962655574,1.0
+rules.xlsx,CommunalBeh,414,0.04949632790854254,1.0
+field_rules.csv,AgenticBeh,414,0.0271764245930077,0.9999982036539856
+field_rules.csv,CommunalBeh,414,0.053029478669092196,0.9972938411991765

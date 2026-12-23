@@ -1,0 +1,999 @@
+{
+  "config": {
+    "columns": {
+      "agentic_continuous": "PCA0_7d",
+      "communal_continuous": "PCA1_7d",
+      "agentic_binary": "PCA0_Bi_7d",
+      "communal_binary": "PCA1_Bi_7d",
+      "multiplayer": "pve_group",
+      "player_controls_2011": [
+        "male",
+        "log_tenure"
+      ],
+      "day_controls_2011": [
+        "log_total_num_login_7d",
+        "log_total_num_fatigue_exhausted_7d",
+        "log_total_num_purchases_7d"
+      ],
+      "transfer_controls_2011": [
+        "log_total_num_login_7d",
+        "log_total_num_fatigue_exhausted_7d",
+        "log_total_num_purchases_7d"
+      ],
+      "transfer_controls_2018": [
+        "logLogin_lag7",
+        "logFatigue_lag7",
+        "logPurchase_lag7"
+      ],
+      "raw_action_patterns": [
+        "RB_*_lag7"
+      ],
+      "network_player_control": "log_friendmake_n",
+      "network_day_control": "network_group_exposure_7d",
+      "major_action_names": [
+        "PVE",
+        "SkillChange",
+        "FriendMake",
+        "Trade",
+        "PVP",
+        "GuildJoin",
+        "Levelup",
+        "AchievementMake",
+        "QuestComplete"
+      ]
+    },
+    "analysis": {
+      "train_players_2011": 10000,
+      "holdout_players_2011": null,
+      "random_seed": 124,
+      "day_window": 7,
+      "standardize_continuous_predictors": true,
+      "median_split_orientation": false,
+      "include_weekday_fe": false,
+      "positive_amount_distribution": "not_primary",
+      "purchase_condition_on_played": true,
+      "purchase_outcome": "purchase_log1p",
+      "purchase_definition": "log1p_total_rmb_on_engaged_days",
+      "heterogeneity_covariance": "independent",
+      "event_cutoff": "2011-01-27",
+      "out_of_time_common_controls_only": true,
+      "progression_source_candidates": [
+        "daily_level_up2date",
+        "daily_level"
+      ],
+      "progression_binary_column": "daily_level_top50q",
+      "progression_continuous_column": "daily_level_z",
+      "progression_continuous_squared_column": "daily_level_z_sq",
+      "progression_lookback_rows": 14,
+      "day_control_aliases_2011": {
+        "log_total_num_login_7d": {
+          "logged": [
+            "log_total_num_login_7d",
+            "logLogin_lag7",
+            "log_login_7d"
+          ],
+          "raw": [
+            "total_num_login_7d",
+            "login_num_7d",
+            "total_login_7d"
+          ],
+          "transform": "log1p"
+        },
+        "log_total_num_fatigue_exhausted_7d": {
+          "logged": [
+            "log_total_num_fatigue_exhausted_7d",
+            "logFatigue_lag7",
+            "log_fatigue_exhausted_7d"
+          ],
+          "raw": [
+            "total_num_fatigue_exhausted_7d",
+            "fatigue_exhausted_7d",
+            "total_fatigue_exhausted_7d"
+          ],
+          "transform": "log1p"
+        },
+        "log_total_num_purchases_7d": {
+          "logged": [
+            "log_total_num_purchases_7d",
+            "logPurchase_lag7",
+            "log_purchases_7d"
+          ],
+          "raw": [
+            "total_num_purchases_7d",
+            "num_purchases_7d",
+            "total_purchases_7d"
+          ],
+          "transform": "log1p"
+        }
+      },
+      "player_control_aliases_2011": {
+        "male": {
+          "aliases": [
+            "male",
+            "Male",
+            "is_male",
+            "male_indicator",
+            "player_male",
+            "male_x",
+            "male_y"
+          ]
+        },
+        "log_tenure": {
+          "logged": [
+            "log_tenure",
+            "logTenure",
+            "log_tenure_days",
+            "tenure_log1p",
+            "log1p_tenure",
+            "ln_tenure",
+            "player_log_tenure",
+            "log_tenure_x",
+            "log_tenure_y"
+          ],
+          "raw": [
+            "tenure",
+            "Tenure",
+            "tenure_days",
+            "player_tenure",
+            "account_age_days",
+            "tenure_x",
+            "tenure_y"
+          ],
+          "transform": "log1p_nonnegative"
+        }
+      }
+    }
+  },
+  "spec": {
+    "temporal2011_engage_theory_ac": {
+      "model_id": "temporal2011_engage_theory_ac",
+      "suite": "temporal_2011",
+      "dataset": "2011_temporal_train",
+      "outcome": "played",
+      "family": "bernoulli",
+      "feature_set": "theory_ac",
+      "predictors": [
+        "PCA0_Bi_7d",
+        "PCA1_Bi_7d"
+      ],
+      "player_controls": [
+        "male",
+        "log_tenure"
+      ],
+      "controls": [
+        "log_total_num_login_7d",
+        "log_total_num_fatigue_exhausted_7d",
+        "log_total_num_purchases_7d"
+      ],
+      "moderator": null,
+      "interactions": [],
+      "sample_filter": null,
+      "matched_sample": false,
+      "joint_stages": [],
+      "table_id": "Table_predictive_validity_2011",
+      "table_column": "engage:theory_ac",
+      "evaluation_sets": [
+        "2011_temporal_test"
+      ],
+      "optional": false,
+      "notes": "Formal 2011 chronological out-of-sample Bayesian task. The model is estimated on the shared first-period panel and evaluated on the shared final-period panel. Purchase is log(1+RMB) and Conversion is derived from the same Purchase amount; both are restricted to engaged player-days. Every PCA benchmark uses X only and is fitted on the training period before being frozen for the test period. Reporting role: formal core comparison.",
+      "display_name": "2011 predictive validity \u2014 Engage \u2014 Theory A/C",
+      "review_reference": "Reviewer predictive-validity test \u2014 chronological 2011 theory A/C versus X-only benchmark; engage:theory_ac; role=formal core comparison",
+      "estimation_revision": "R5.39-train-only-feature-freeze",
+      "prior_sd_multiplier": 1.0,
+      "spec_fingerprint": "50ff19a6023b4508dcff",
+      "design_transform": {
+        "predictor_names": [
+          "PCA0_Bi_7d",
+          "PCA1_Bi_7d",
+          "log_total_num_login_7d",
+          "log_total_num_fatigue_exhausted_7d",
+          "log_total_num_purchases_7d"
+        ],
+        "predictor_means": {
+          "PCA0_Bi_7d": 0.0,
+          "PCA1_Bi_7d": 0.0,
+          "log_total_num_login_7d": 0.7450194358825684,
+          "log_total_num_fatigue_exhausted_7d": 0.4428769648075104,
+          "log_total_num_purchases_7d": 0.05531853064894676
+        },
+        "predictor_scales": {
+          "PCA0_Bi_7d": 1.0,
+          "PCA1_Bi_7d": 1.0,
+          "log_total_num_login_7d": 1.1291614770889282,
+          "log_total_num_fatigue_exhausted_7d": 0.6976649761199951,
+          "log_total_num_purchases_7d": 0.3233751356601715
+        },
+        "player_control_names": [
+          "male",
+          "log_tenure"
+        ],
+        "player_control_means": {
+          "male": 0.85535,
+          "log_tenure": 4.098724706565717
+        },
+        "player_control_scales": {
+          "male": 1.0,
+          "log_tenure": 0.8789673120177446
+        }
+      }
+    },
+    "temporal2011_engage_raw_behavior_counts": {
+      "model_id": "temporal2011_engage_raw_behavior_counts",
+      "suite": "temporal_2011",
+      "dataset": "2011_temporal_train",
+      "outcome": "played",
+      "family": "bernoulli",
+      "feature_set": "raw_behaviors",
+      "predictors": [],
+      "player_controls": [
+        "male",
+        "log_tenure"
+      ],
+      "controls": [
+        "log_total_num_login_7d",
+        "log_total_num_fatigue_exhausted_7d",
+        "log_total_num_purchases_7d"
+      ],
+      "moderator": null,
+      "interactions": [],
+      "sample_filter": null,
+      "matched_sample": false,
+      "joint_stages": [],
+      "table_id": "Table_predictive_validity_2011",
+      "table_column": "engage:raw_behavior_counts",
+      "evaluation_sets": [
+        "2011_temporal_test"
+      ],
+      "optional": false,
+      "notes": "Formal 2011 chronological out-of-sample Bayesian task. The model is estimated on the shared first-period panel and evaluated on the shared final-period panel. Purchase is log(1+RMB) and Conversion is derived from the same Purchase amount; both are restricted to engaged player-days. Every PCA benchmark uses X only and is fitted on the training period before being frozen for the test period. Reporting role: formal core comparison.",
+      "display_name": "2011 predictive validity \u2014 Engage \u2014 Raw lagged behavior counts",
+      "review_reference": "Reviewer predictive-validity test \u2014 chronological 2011 theory A/C versus X-only benchmark; engage:raw_behavior_counts; role=formal core comparison",
+      "estimation_revision": "R5.39-train-only-feature-freeze",
+      "prior_sd_multiplier": 1.0,
+      "spec_fingerprint": "62ffa05ab9fa60440262",
+      "design_transform": {
+        "predictor_names": [
+          "RB_FriendMake_lag7",
+          "RB_GuildJoin_lag7",
+          "RB_PVE_lag7",
+          "RB_PVP_lag7",
+          "RB_SkillChange_lag7",
+          "RB_Trade_lag7",
+          "log_total_num_login_7d",
+          "log_total_num_fatigue_exhausted_7d",
+          "log_total_num_purchases_7d"
+        ],
+        "predictor_means": {
+          "RB_FriendMake_lag7": 0.10147547721862793,
+          "RB_GuildJoin_lag7": 0.0025835488922894,
+          "RB_PVE_lag7": 0.7855426073074341,
+          "RB_PVP_lag7": 0.07108597457408905,
+          "RB_SkillChange_lag7": 0.10053262859582901,
+          "RB_Trade_lag7": 0.33654794096946716,
+          "log_total_num_login_7d": 0.7450194358825684,
+          "log_total_num_fatigue_exhausted_7d": 0.4428769648075104,
+          "log_total_num_purchases_7d": 0.05531853064894676
+        },
+        "predictor_scales": {
+          "RB_FriendMake_lag7": 0.36935141682624817,
+          "RB_GuildJoin_lag7": 0.042238663882017136,
+          "RB_PVE_lag7": 1.4098197221755981,
+          "RB_PVP_lag7": 0.4231252074241638,
+          "RB_SkillChange_lag7": 0.486197292804718,
+          "RB_Trade_lag7": 0.8832165002822876,
+          "log_total_num_login_7d": 1.1291614770889282,
+          "log_total_num_fatigue_exhausted_7d": 0.6976649761199951,
+          "log_total_num_purchases_7d": 0.3233751356601715
+        },
+        "player_control_names": [
+          "male",
+          "log_tenure"
+        ],
+        "player_control_means": {
+          "male": 0.85535,
+          "log_tenure": 4.098724706565717
+        },
+        "player_control_scales": {
+          "male": 1.0,
+          "log_tenure": 0.8789673120177446
+        }
+      }
+    },
+    "temporal2011_purchase_theory_ac": {
+      "model_id": "temporal2011_purchase_theory_ac",
+      "suite": "temporal_2011",
+      "dataset": "2011_temporal_train",
+      "outcome": "purchase_log1p",
+      "family": "normal",
+      "feature_set": "theory_ac",
+      "predictors": [
+        "PCA0_Bi_7d",
+        "PCA1_Bi_7d"
+      ],
+      "player_controls": [
+        "male",
+        "log_tenure"
+      ],
+      "controls": [
+        "log_total_num_login_7d",
+        "log_total_num_fatigue_exhausted_7d",
+        "log_total_num_purchases_7d"
+      ],
+      "moderator": null,
+      "interactions": [],
+      "sample_filter": "played == 1",
+      "matched_sample": false,
+      "joint_stages": [],
+      "table_id": "Table_predictive_validity_2011",
+      "table_column": "purchase:theory_ac",
+      "evaluation_sets": [
+        "2011_temporal_test"
+      ],
+      "optional": false,
+      "notes": "Formal 2011 chronological out-of-sample Bayesian task. The model is estimated on the shared first-period panel and evaluated on the shared final-period panel. Purchase is log(1+RMB) and Conversion is derived from the same Purchase amount; both are restricted to engaged player-days. Every PCA benchmark uses X only and is fitted on the training period before being frozen for the test period. Reporting role: formal core comparison.",
+      "display_name": "2011 predictive validity \u2014 Purchase \u2014 log(1+RMB), engaged days \u2014 Theory A/C",
+      "review_reference": "Reviewer predictive-validity test \u2014 chronological 2011 theory A/C versus X-only benchmark; purchase:theory_ac; role=formal core comparison",
+      "estimation_revision": "R5.39-train-only-feature-freeze",
+      "prior_sd_multiplier": 1.0,
+      "spec_fingerprint": "0aba343a0a0bc4a9ff49",
+      "design_transform": {
+        "predictor_names": [
+          "PCA0_Bi_7d",
+          "PCA1_Bi_7d",
+          "log_total_num_login_7d",
+          "log_total_num_fatigue_exhausted_7d",
+          "log_total_num_purchases_7d"
+        ],
+        "predictor_means": {
+          "PCA0_Bi_7d": 0.0,
+          "PCA1_Bi_7d": 0.0,
+          "log_total_num_login_7d": 1.4545633792877197,
+          "log_total_num_fatigue_exhausted_7d": 0.878202497959137,
+          "log_total_num_purchases_7d": 0.11941372603178024
+        },
+        "predictor_scales": {
+          "PCA0_Bi_7d": 1.0,
+          "PCA1_Bi_7d": 1.0,
+          "log_total_num_login_7d": 1.283494234085083,
+          "log_total_num_fatigue_exhausted_7d": 0.8026160001754761,
+          "log_total_num_purchases_7d": 0.4723081588745117
+        },
+        "player_control_names": [
+          "male",
+          "log_tenure"
+        ],
+        "player_control_means": {
+          "male": 0.8401133501259446,
+          "log_tenure": 4.092797404961097
+        },
+        "player_control_scales": {
+          "male": 1.0,
+          "log_tenure": 0.9168039089009604
+        }
+      }
+    },
+    "temporal2011_purchase_raw_behavior_counts": {
+      "model_id": "temporal2011_purchase_raw_behavior_counts",
+      "suite": "temporal_2011",
+      "dataset": "2011_temporal_train",
+      "outcome": "purchase_log1p",
+      "family": "normal",
+      "feature_set": "raw_behaviors",
+      "predictors": [],
+      "player_controls": [
+        "male",
+        "log_tenure"
+      ],
+      "controls": [
+        "log_total_num_login_7d",
+        "log_total_num_fatigue_exhausted_7d",
+        "log_total_num_purchases_7d"
+      ],
+      "moderator": null,
+      "interactions": [],
+      "sample_filter": "played == 1",
+      "matched_sample": false,
+      "joint_stages": [],
+      "table_id": "Table_predictive_validity_2011",
+      "table_column": "purchase:raw_behavior_counts",
+      "evaluation_sets": [
+        "2011_temporal_test"
+      ],
+      "optional": false,
+      "notes": "Formal 2011 chronological out-of-sample Bayesian task. The model is estimated on the shared first-period panel and evaluated on the shared final-period panel. Purchase is log(1+RMB) and Conversion is derived from the same Purchase amount; both are restricted to engaged player-days. Every PCA benchmark uses X only and is fitted on the training period before being frozen for the test period. Reporting role: formal core comparison.",
+      "display_name": "2011 predictive validity \u2014 Purchase \u2014 log(1+RMB), engaged days \u2014 Raw lagged behavior counts",
+      "review_reference": "Reviewer predictive-validity test \u2014 chronological 2011 theory A/C versus X-only benchmark; purchase:raw_behavior_counts; role=formal core comparison",
+      "estimation_revision": "R5.39-train-only-feature-freeze",
+      "prior_sd_multiplier": 1.0,
+      "spec_fingerprint": "58d6a795dc7170e3d470",
+      "design_transform": {
+        "predictor_names": [
+          "RB_FriendMake_lag7",
+          "RB_GuildJoin_lag7",
+          "RB_PVE_lag7",
+          "RB_PVP_lag7",
+          "RB_SkillChange_lag7",
+          "RB_Trade_lag7",
+          "log_total_num_login_7d",
+          "log_total_num_fatigue_exhausted_7d",
+          "log_total_num_purchases_7d"
+        ],
+        "predictor_means": {
+          "RB_FriendMake_lag7": 0.2281978577375412,
+          "RB_GuildJoin_lag7": 0.005537569522857666,
+          "RB_PVE_lag7": 1.576637625694275,
+          "RB_PVP_lag7": 0.13950850069522858,
+          "RB_SkillChange_lag7": 0.19635112583637238,
+          "RB_Trade_lag7": 0.6896381378173828,
+          "log_total_num_login_7d": 1.4545633792877197,
+          "log_total_num_fatigue_exhausted_7d": 0.878202497959137,
+          "log_total_num_purchases_7d": 0.11941372603178024
+        },
+        "predictor_scales": {
+          "RB_FriendMake_lag7": 0.5338243842124939,
+          "RB_GuildJoin_lag7": 0.06170644983649254,
+          "RB_PVE_lag7": 1.7022325992584229,
+          "RB_PVP_lag7": 0.5810648798942566,
+          "RB_SkillChange_lag7": 0.6818385124206543,
+          "RB_Trade_lag7": 1.1968307495117188,
+          "log_total_num_login_7d": 1.283494234085083,
+          "log_total_num_fatigue_exhausted_7d": 0.8026160001754761,
+          "log_total_num_purchases_7d": 0.4723081588745117
+        },
+        "player_control_names": [
+          "male",
+          "log_tenure"
+        ],
+        "player_control_means": {
+          "male": 0.8401133501259446,
+          "log_tenure": 4.092797404961097
+        },
+        "player_control_scales": {
+          "male": 1.0,
+          "log_tenure": 0.9168039089009604
+        }
+      }
+    },
+    "temporal2011_engagement_intensity_theory_ac": {
+      "model_id": "temporal2011_engagement_intensity_theory_ac",
+      "suite": "temporal_2011",
+      "dataset": "2011_temporal_train",
+      "outcome": "log_EngageInt",
+      "family": "normal",
+      "feature_set": "theory_ac",
+      "predictors": [
+        "PCA0_Bi_7d",
+        "PCA1_Bi_7d"
+      ],
+      "player_controls": [
+        "male",
+        "log_tenure"
+      ],
+      "controls": [
+        "log_total_num_login_7d",
+        "log_total_num_fatigue_exhausted_7d",
+        "log_total_num_purchases_7d"
+      ],
+      "moderator": null,
+      "interactions": [],
+      "sample_filter": null,
+      "matched_sample": false,
+      "joint_stages": [],
+      "table_id": "Table_predictive_validity_2011_robustness",
+      "table_column": "engagement_intensity:theory_ac",
+      "evaluation_sets": [
+        "2011_temporal_test"
+      ],
+      "optional": false,
+      "notes": "Formal 2011 chronological out-of-sample Bayesian task. The model is estimated on the shared first-period panel and evaluated on the shared final-period panel. Purchase is log(1+RMB) and Conversion is derived from the same Purchase amount; both are restricted to engaged player-days. Every PCA benchmark uses X only and is fitted on the training period before being frozen for the test period. Reporting role: formal core comparison.",
+      "display_name": "2011 predictive validity \u2014 Engagement intensity \u2014 Theory A/C",
+      "review_reference": "Reviewer predictive-validity test \u2014 chronological 2011 theory A/C versus X-only benchmark; engagement_intensity:theory_ac; role=formal core comparison",
+      "estimation_revision": "R5.39-train-only-feature-freeze",
+      "prior_sd_multiplier": 1.0,
+      "spec_fingerprint": "d0ae8e6b8af87c76dead",
+      "design_transform": {
+        "predictor_names": [
+          "PCA0_Bi_7d",
+          "PCA1_Bi_7d",
+          "log_total_num_login_7d",
+          "log_total_num_fatigue_exhausted_7d",
+          "log_total_num_purchases_7d"
+        ],
+        "predictor_means": {
+          "PCA0_Bi_7d": 0.0,
+          "PCA1_Bi_7d": 0.0,
+          "log_total_num_login_7d": 0.7450194358825684,
+          "log_total_num_fatigue_exhausted_7d": 0.4428769648075104,
+          "log_total_num_purchases_7d": 0.05531853064894676
+        },
+        "predictor_scales": {
+          "PCA0_Bi_7d": 1.0,
+          "PCA1_Bi_7d": 1.0,
+          "log_total_num_login_7d": 1.1291614770889282,
+          "log_total_num_fatigue_exhausted_7d": 0.6976649761199951,
+          "log_total_num_purchases_7d": 0.3233751356601715
+        },
+        "player_control_names": [
+          "male",
+          "log_tenure"
+        ],
+        "player_control_means": {
+          "male": 0.85535,
+          "log_tenure": 4.098724706565717
+        },
+        "player_control_scales": {
+          "male": 1.0,
+          "log_tenure": 0.8789673120177446
+        }
+      }
+    },
+    "temporal2011_engagement_intensity_raw_behavior_counts": {
+      "model_id": "temporal2011_engagement_intensity_raw_behavior_counts",
+      "suite": "temporal_2011",
+      "dataset": "2011_temporal_train",
+      "outcome": "log_EngageInt",
+      "family": "normal",
+      "feature_set": "raw_behaviors",
+      "predictors": [],
+      "player_controls": [
+        "male",
+        "log_tenure"
+      ],
+      "controls": [
+        "log_total_num_login_7d",
+        "log_total_num_fatigue_exhausted_7d",
+        "log_total_num_purchases_7d"
+      ],
+      "moderator": null,
+      "interactions": [],
+      "sample_filter": null,
+      "matched_sample": false,
+      "joint_stages": [],
+      "table_id": "Table_predictive_validity_2011_robustness",
+      "table_column": "engagement_intensity:raw_behavior_counts",
+      "evaluation_sets": [
+        "2011_temporal_test"
+      ],
+      "optional": false,
+      "notes": "Formal 2011 chronological out-of-sample Bayesian task. The model is estimated on the shared first-period panel and evaluated on the shared final-period panel. Purchase is log(1+RMB) and Conversion is derived from the same Purchase amount; both are restricted to engaged player-days. Every PCA benchmark uses X only and is fitted on the training period before being frozen for the test period. Reporting role: formal core comparison.",
+      "display_name": "2011 predictive validity \u2014 Engagement intensity \u2014 Raw lagged behavior counts",
+      "review_reference": "Reviewer predictive-validity test \u2014 chronological 2011 theory A/C versus X-only benchmark; engagement_intensity:raw_behavior_counts; role=formal core comparison",
+      "estimation_revision": "R5.39-train-only-feature-freeze",
+      "prior_sd_multiplier": 1.0,
+      "spec_fingerprint": "0b20e677e8f673cc4321",
+      "design_transform": {
+        "predictor_names": [
+          "RB_FriendMake_lag7",
+          "RB_GuildJoin_lag7",
+          "RB_PVE_lag7",
+          "RB_PVP_lag7",
+          "RB_SkillChange_lag7",
+          "RB_Trade_lag7",
+          "log_total_num_login_7d",
+          "log_total_num_fatigue_exhausted_7d",
+          "log_total_num_purchases_7d"
+        ],
+        "predictor_means": {
+          "RB_FriendMake_lag7": 0.10147547721862793,
+          "RB_GuildJoin_lag7": 0.0025835488922894,
+          "RB_PVE_lag7": 0.7855426073074341,
+          "RB_PVP_lag7": 0.07108597457408905,
+          "RB_SkillChange_lag7": 0.10053262859582901,
+          "RB_Trade_lag7": 0.33654794096946716,
+          "log_total_num_login_7d": 0.7450194358825684,
+          "log_total_num_fatigue_exhausted_7d": 0.4428769648075104,
+          "log_total_num_purchases_7d": 0.05531853064894676
+        },
+        "predictor_scales": {
+          "RB_FriendMake_lag7": 0.36935141682624817,
+          "RB_GuildJoin_lag7": 0.042238663882017136,
+          "RB_PVE_lag7": 1.4098197221755981,
+          "RB_PVP_lag7": 0.4231252074241638,
+          "RB_SkillChange_lag7": 0.486197292804718,
+          "RB_Trade_lag7": 0.8832165002822876,
+          "log_total_num_login_7d": 1.1291614770889282,
+          "log_total_num_fatigue_exhausted_7d": 0.6976649761199951,
+          "log_total_num_purchases_7d": 0.3233751356601715
+        },
+        "player_control_names": [
+          "male",
+          "log_tenure"
+        ],
+        "player_control_means": {
+          "male": 0.85535,
+          "log_tenure": 4.098724706565717
+        },
+        "player_control_scales": {
+          "male": 1.0,
+          "log_tenure": 0.8789673120177446
+        }
+      }
+    },
+    "temporal2011_conversion_theory_ac": {
+      "model_id": "temporal2011_conversion_theory_ac",
+      "suite": "temporal_2011",
+      "dataset": "2011_temporal_train",
+      "outcome": "conversion",
+      "family": "bernoulli",
+      "feature_set": "theory_ac",
+      "predictors": [
+        "PCA0_Bi_7d",
+        "PCA1_Bi_7d"
+      ],
+      "player_controls": [
+        "male",
+        "log_tenure"
+      ],
+      "controls": [
+        "log_total_num_login_7d",
+        "log_total_num_fatigue_exhausted_7d",
+        "log_total_num_purchases_7d"
+      ],
+      "moderator": null,
+      "interactions": [],
+      "sample_filter": "played == 1",
+      "matched_sample": false,
+      "joint_stages": [],
+      "table_id": "Table_predictive_validity_2011_robustness",
+      "table_column": "conversion:theory_ac",
+      "evaluation_sets": [
+        "2011_temporal_test"
+      ],
+      "optional": false,
+      "notes": "Formal 2011 chronological out-of-sample Bayesian task. The model is estimated on the shared first-period panel and evaluated on the shared final-period panel. Purchase is log(1+RMB) and Conversion is derived from the same Purchase amount; both are restricted to engaged player-days. Every PCA benchmark uses X only and is fitted on the training period before being frozen for the test period. Reporting role: formal core comparison.",
+      "display_name": "2011 predictive validity \u2014 Purchase conversion \u2014 1(Purchase>0), engaged days \u2014 Theory A/C",
+      "review_reference": "Reviewer predictive-validity test \u2014 chronological 2011 theory A/C versus X-only benchmark; conversion:theory_ac; role=formal core comparison",
+      "estimation_revision": "R5.39-train-only-feature-freeze",
+      "prior_sd_multiplier": 1.0,
+      "spec_fingerprint": "39c3a43495668d8db3ed",
+      "design_transform": {
+        "predictor_names": [
+          "PCA0_Bi_7d",
+          "PCA1_Bi_7d",
+          "log_total_num_login_7d",
+          "log_total_num_fatigue_exhausted_7d",
+          "log_total_num_purchases_7d"
+        ],
+        "predictor_means": {
+          "PCA0_Bi_7d": 0.0,
+          "PCA1_Bi_7d": 0.0,
+          "log_total_num_login_7d": 1.4545633792877197,
+          "log_total_num_fatigue_exhausted_7d": 0.878202497959137,
+          "log_total_num_purchases_7d": 0.11941372603178024
+        },
+        "predictor_scales": {
+          "PCA0_Bi_7d": 1.0,
+          "PCA1_Bi_7d": 1.0,
+          "log_total_num_login_7d": 1.283494234085083,
+          "log_total_num_fatigue_exhausted_7d": 0.8026160001754761,
+          "log_total_num_purchases_7d": 0.4723081588745117
+        },
+        "player_control_names": [
+          "male",
+          "log_tenure"
+        ],
+        "player_control_means": {
+          "male": 0.8401133501259446,
+          "log_tenure": 4.092797404961097
+        },
+        "player_control_scales": {
+          "male": 1.0,
+          "log_tenure": 0.9168039089009604
+        }
+      }
+    },
+    "temporal2011_conversion_raw_behavior_counts": {
+      "model_id": "temporal2011_conversion_raw_behavior_counts",
+      "suite": "temporal_2011",
+      "dataset": "2011_temporal_train",
+      "outcome": "conversion",
+      "family": "bernoulli",
+      "feature_set": "raw_behaviors",
+      "predictors": [],
+      "player_controls": [
+        "male",
+        "log_tenure"
+      ],
+      "controls": [
+        "log_total_num_login_7d",
+        "log_total_num_fatigue_exhausted_7d",
+        "log_total_num_purchases_7d"
+      ],
+      "moderator": null,
+      "interactions": [],
+      "sample_filter": "played == 1",
+      "matched_sample": false,
+      "joint_stages": [],
+      "table_id": "Table_predictive_validity_2011_robustness",
+      "table_column": "conversion:raw_behavior_counts",
+      "evaluation_sets": [
+        "2011_temporal_test"
+      ],
+      "optional": false,
+      "notes": "Formal 2011 chronological out-of-sample Bayesian task. The model is estimated on the shared first-period panel and evaluated on the shared final-period panel. Purchase is log(1+RMB) and Conversion is derived from the same Purchase amount; both are restricted to engaged player-days. Every PCA benchmark uses X only and is fitted on the training period before being frozen for the test period. Reporting role: formal core comparison.",
+      "display_name": "2011 predictive validity \u2014 Purchase conversion \u2014 1(Purchase>0), engaged days \u2014 Raw lagged behavior counts",
+      "review_reference": "Reviewer predictive-validity test \u2014 chronological 2011 theory A/C versus X-only benchmark; conversion:raw_behavior_counts; role=formal core comparison",
+      "estimation_revision": "R5.39-train-only-feature-freeze",
+      "prior_sd_multiplier": 1.0,
+      "spec_fingerprint": "8a8145dda69f426f4e13",
+      "design_transform": {
+        "predictor_names": [
+          "RB_FriendMake_lag7",
+          "RB_GuildJoin_lag7",
+          "RB_PVE_lag7",
+          "RB_PVP_lag7",
+          "RB_SkillChange_lag7",
+          "RB_Trade_lag7",
+          "log_total_num_login_7d",
+          "log_total_num_fatigue_exhausted_7d",
+          "log_total_num_purchases_7d"
+        ],
+        "predictor_means": {
+          "RB_FriendMake_lag7": 0.2281978577375412,
+          "RB_GuildJoin_lag7": 0.005537569522857666,
+          "RB_PVE_lag7": 1.576637625694275,
+          "RB_PVP_lag7": 0.13950850069522858,
+          "RB_SkillChange_lag7": 0.19635112583637238,
+          "RB_Trade_lag7": 0.6896381378173828,
+          "log_total_num_login_7d": 1.4545633792877197,
+          "log_total_num_fatigue_exhausted_7d": 0.878202497959137,
+          "log_total_num_purchases_7d": 0.11941372603178024
+        },
+        "predictor_scales": {
+          "RB_FriendMake_lag7": 0.5338243842124939,
+          "RB_GuildJoin_lag7": 0.06170644983649254,
+          "RB_PVE_lag7": 1.7022325992584229,
+          "RB_PVP_lag7": 0.5810648798942566,
+          "RB_SkillChange_lag7": 0.6818385124206543,
+          "RB_Trade_lag7": 1.1968307495117188,
+          "log_total_num_login_7d": 1.283494234085083,
+          "log_total_num_fatigue_exhausted_7d": 0.8026160001754761,
+          "log_total_num_purchases_7d": 0.4723081588745117
+        },
+        "player_control_names": [
+          "male",
+          "log_tenure"
+        ],
+        "player_control_means": {
+          "male": 0.8401133501259446,
+          "log_tenure": 4.092797404961097
+        },
+        "player_control_scales": {
+          "male": 1.0,
+          "log_tenure": 0.9168039089009604
+        }
+      }
+    },
+    "transfer2018_engage_theory_ac": {
+      "model_id": "transfer2018_engage_theory_ac",
+      "suite": "transfer_2018_benchmark",
+      "dataset": "2011_frozen_benchmark_train",
+      "outcome": "played",
+      "family": "bernoulli",
+      "feature_set": "theory_ac",
+      "predictors": [
+        "PCA0_Bi_7d",
+        "PCA1_Bi_7d"
+      ],
+      "player_controls": [],
+      "controls": [
+        "log_total_num_login_7d"
+      ],
+      "moderator": null,
+      "interactions": [],
+      "sample_filter": null,
+      "matched_sample": false,
+      "joint_stages": [],
+      "table_id": "Table_predictive_validity_2018_comparison",
+      "table_column": "engage:theory_ac",
+      "evaluation_sets": [
+        "2018_frozen_benchmark"
+      ],
+      "optional": false,
+      "notes": "Hidden submodel orchestrated by benchmark_2018_frozen_comparison. Fit only on the 2011 temporal training panel; 2018 labels are used only for final predictive metrics. PastLogin is the sole control.",
+      "display_name": "2018 frozen comparison submodel \u2014 engage \u2014 theory_ac",
+      "review_reference": "SE.1(iii) frozen 2011-to-2018 benchmark comparison",
+      "estimation_revision": "R5.46.16-linked-binary-2018-pastlogin",
+      "prior_sd_multiplier": 1.0,
+      "spec_fingerprint": "8457b4f1b853602b6165",
+      "design_transform": {
+        "predictor_names": [
+          "PCA0_Bi_7d",
+          "PCA1_Bi_7d",
+          "log_total_num_login_7d"
+        ],
+        "predictor_means": {
+          "PCA0_Bi_7d": 0.0,
+          "PCA1_Bi_7d": 0.0,
+          "log_total_num_login_7d": 0.7450194358825684
+        },
+        "predictor_scales": {
+          "PCA0_Bi_7d": 1.0,
+          "PCA1_Bi_7d": 1.0,
+          "log_total_num_login_7d": 1.1291614770889282
+        },
+        "player_control_names": [],
+        "player_control_means": {},
+        "player_control_scales": {}
+      }
+    },
+    "transfer2018_engage_raw_behavior_counts": {
+      "model_id": "transfer2018_engage_raw_behavior_counts",
+      "suite": "transfer_2018_benchmark",
+      "dataset": "2011_frozen_benchmark_train",
+      "outcome": "played",
+      "family": "bernoulli",
+      "feature_set": "raw_behaviors",
+      "predictors": [],
+      "player_controls": [],
+      "controls": [
+        "log_total_num_login_7d"
+      ],
+      "moderator": null,
+      "interactions": [],
+      "sample_filter": null,
+      "matched_sample": false,
+      "joint_stages": [],
+      "table_id": "Table_predictive_validity_2018_comparison",
+      "table_column": "engage:raw_behavior_counts",
+      "evaluation_sets": [
+        "2018_frozen_benchmark"
+      ],
+      "optional": false,
+      "notes": "Hidden submodel orchestrated by benchmark_2018_frozen_comparison. Fit only on the 2011 temporal training panel; 2018 labels are used only for final predictive metrics. PastLogin is the sole control.",
+      "display_name": "2018 frozen comparison submodel \u2014 engage \u2014 raw_behavior_counts",
+      "review_reference": "SE.1(iii) frozen 2011-to-2018 benchmark comparison",
+      "estimation_revision": "R5.46.16-linked-binary-2018-pastlogin",
+      "prior_sd_multiplier": 1.0,
+      "spec_fingerprint": "f31b9f96d5d0aace04ee",
+      "design_transform": {
+        "predictor_names": [
+          "RB_FriendMake_lag7",
+          "RB_GuildJoin_lag7",
+          "RB_PVE_lag7",
+          "RB_PVP_lag7",
+          "RB_SkillChange_lag7",
+          "RB_Trade_lag7",
+          "log_total_num_login_7d"
+        ],
+        "predictor_means": {
+          "RB_FriendMake_lag7": 0.10147547721862793,
+          "RB_GuildJoin_lag7": 0.0025835488922894,
+          "RB_PVE_lag7": 0.7855426073074341,
+          "RB_PVP_lag7": 0.07108597457408905,
+          "RB_SkillChange_lag7": 0.10053262859582901,
+          "RB_Trade_lag7": 0.33654794096946716,
+          "log_total_num_login_7d": 0.7450194358825684
+        },
+        "predictor_scales": {
+          "RB_FriendMake_lag7": 0.36935141682624817,
+          "RB_GuildJoin_lag7": 0.042238663882017136,
+          "RB_PVE_lag7": 1.4098197221755981,
+          "RB_PVP_lag7": 0.4231252074241638,
+          "RB_SkillChange_lag7": 0.486197292804718,
+          "RB_Trade_lag7": 0.8832165002822876,
+          "log_total_num_login_7d": 1.1291614770889282
+        },
+        "player_control_names": [],
+        "player_control_means": {},
+        "player_control_scales": {}
+      }
+    },
+    "transfer2018_purchase_theory_ac": {
+      "model_id": "transfer2018_purchase_theory_ac",
+      "suite": "transfer_2018_benchmark",
+      "dataset": "2011_frozen_benchmark_train",
+      "outcome": "purchase_log1p",
+      "family": "normal",
+      "feature_set": "theory_ac",
+      "predictors": [
+        "PCA0_Bi_7d",
+        "PCA1_Bi_7d"
+      ],
+      "player_controls": [],
+      "controls": [
+        "log_total_num_login_7d"
+      ],
+      "moderator": null,
+      "interactions": [],
+      "sample_filter": "played == 1",
+      "matched_sample": false,
+      "joint_stages": [],
+      "table_id": "Table_predictive_validity_2018_comparison",
+      "table_column": "purchase:theory_ac",
+      "evaluation_sets": [
+        "2018_frozen_benchmark"
+      ],
+      "optional": false,
+      "notes": "Hidden submodel orchestrated by benchmark_2018_frozen_comparison. Fit only on the 2011 temporal training panel; 2018 labels are used only for final predictive metrics. PastLogin is the sole control.",
+      "display_name": "2018 frozen comparison submodel \u2014 purchase \u2014 theory_ac",
+      "review_reference": "SE.1(iii) frozen 2011-to-2018 benchmark comparison",
+      "estimation_revision": "R5.46.16-linked-binary-2018-pastlogin",
+      "prior_sd_multiplier": 1.0,
+      "spec_fingerprint": "ff50ae93ada7d48fcf72",
+      "design_transform": {
+        "predictor_names": [
+          "PCA0_Bi_7d",
+          "PCA1_Bi_7d",
+          "log_total_num_login_7d"
+        ],
+        "predictor_means": {
+          "PCA0_Bi_7d": 0.0,
+          "PCA1_Bi_7d": 0.0,
+          "log_total_num_login_7d": 1.4545633792877197
+        },
+        "predictor_scales": {
+          "PCA0_Bi_7d": 1.0,
+          "PCA1_Bi_7d": 1.0,
+          "log_total_num_login_7d": 1.283494234085083
+        },
+        "player_control_names": [],
+        "player_control_means": {},
+        "player_control_scales": {}
+      }
+    },
+    "transfer2018_purchase_raw_behavior_counts": {
+      "model_id": "transfer2018_purchase_raw_behavior_counts",
+      "suite": "transfer_2018_benchmark",
+      "dataset": "2011_frozen_benchmark_train",
+      "outcome": "purchase_log1p",
+      "family": "normal",
+      "feature_set": "raw_behaviors",
+      "predictors": [],
+      "player_controls": [],
+      "controls": [
+        "log_total_num_login_7d"
+      ],
+      "moderator": null,
+      "interactions": [],
+      "sample_filter": "played == 1",
+      "matched_sample": false,
+      "joint_stages": [],
+      "table_id": "Table_predictive_validity_2018_comparison",
+      "table_column": "purchase:raw_behavior_counts",
+      "evaluation_sets": [
+        "2018_frozen_benchmark"
+      ],
+      "optional": false,
+      "notes": "Hidden submodel orchestrated by benchmark_2018_frozen_comparison. Fit only on the 2011 temporal training panel; 2018 labels are used only for final predictive metrics. PastLogin is the sole control.",
+      "display_name": "2018 frozen comparison submodel \u2014 purchase \u2014 raw_behavior_counts",
+      "review_reference": "SE.1(iii) frozen 2011-to-2018 benchmark comparison",
+      "estimation_revision": "R5.46.16-linked-binary-2018-pastlogin",
+      "prior_sd_multiplier": 1.0,
+      "spec_fingerprint": "108a886cf27ce7170d2f",
+      "design_transform": {
+        "predictor_names": [
+          "RB_FriendMake_lag7",
+          "RB_GuildJoin_lag7",
+          "RB_PVE_lag7",
+          "RB_PVP_lag7",
+          "RB_SkillChange_lag7",
+          "RB_Trade_lag7",
+          "log_total_num_login_7d"
+        ],
+        "predictor_means": {
+          "RB_FriendMake_lag7": 0.2281978577375412,
+          "RB_GuildJoin_lag7": 0.005537569522857666,
+          "RB_PVE_lag7": 1.576637625694275,
+          "RB_PVP_lag7": 0.13950850069522858,
+          "RB_SkillChange_lag7": 0.19635112583637238,
+          "RB_Trade_lag7": 0.6896381378173828,
+          "log_total_num_login_7d": 1.4545633792877197
+        },
+        "predictor_scales": {
+          "RB_FriendMake_lag7": 0.5338243842124939,
+          "RB_GuildJoin_lag7": 0.06170644983649254,
+          "RB_PVE_lag7": 1.7022325992584229,
+          "RB_PVP_lag7": 0.5810648798942566,
+          "RB_SkillChange_lag7": 0.6818385124206543,
+          "RB_Trade_lag7": 1.1968307495117188,
+          "log_total_num_login_7d": 1.283494234085083
+        },
+        "player_control_names": [],
+        "player_control_means": {},
+        "player_control_scales": {}
+      }
+    }
+  }
+}

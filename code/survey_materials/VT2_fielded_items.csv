@@ -1,0 +1,17 @@
+﻿field,fielded_chinese,english_translation
+GameTitle,1、请选择您游玩过的一款MMORPG为例，进行后续问答：,Choose an MMORPG you have played for the following questions.
+A_Competence,2、在这个游戏中，请为您认为重要的因素打分（1=非常不重要；4=一般；7=非常重要）：—个人实力,Personal competence
+A_Independence,2、独当一面,Being able to act independently
+A_Efficiency,2、行动效率,Efficiency in taking action
+C_Friendliness,3、在这个游戏中，请为您认为重要的因素打分（1=非常不重要；4=一般；7=非常重要）：—对人友好,Being friendly to others
+C_Helpfulness,3、乐于助人,Being willing to help others
+C_Sociability,3、社交联系,Social connection
+PurchaseIntention,5、在此游戏中，是否愿意充值消费？,Are you willing to spend money in this game?
+PurchasePreference,6、您更偏向购买功能性（更强大的武器）还是装饰性物品（更好看的衣服）？,"Do you prefer to buy functional or decorative items? (1 = functional, 7 = decorative)"
+EngagementIntention,7、您未来一周还会继续游玩这个游戏的意愿：,How willing are you to continue playing this game in the next week?
+PlayFrequencyWeekly,8、您每周游玩虚拟世界的频率：,How often do you play virtual worlds each week?
+MonthlySpendingLevel,9、您最近一年平均每月在游玩虚拟世界中花费多少？(RMB),"Over the past year, what was your average monthly spending in virtual worlds (RMB)?"
+LastPlayRecency,10、您上一次游玩虚拟世界是多久？,How long has it been since you last played a virtual world?
+AgeGroup,11、您的年龄段：,Which age group are you in?
+PlayMode,12、您通常是独自还是多人一起玩游戏：,"Do you usually play alone or with others? (1 = alone, 7 = with others)"
+Gender,13、您的性别：,What is your gender?

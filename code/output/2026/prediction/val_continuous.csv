@@ -1,0 +1,11 @@
+outcome,learner,metric,score,selected,training_last_day,validation_first_day,validation_last_day
+played,linear,AUC,0.8086017936478396,False,2011-01-24,2011-01-25,2011-01-27
+played,boosted_7,AUC,0.8370350162183589,False,2011-01-24,2011-01-25,2011-01-27
+played,boosted_15,AUC,0.8418065156000945,True,2011-01-24,2011-01-25,2011-01-27
+conversion,linear,AUC,0.8324173439098546,False,2011-01-24,2011-01-25,2011-01-27
+conversion,boosted_7,AUC,0.8475914188244787,True,2011-01-24,2011-01-25,2011-01-27
+conversion,boosted_15,AUC,0.8436779978818137,False,2011-01-24,2011-01-25,2011-01-27
+purchase_log1p,linear,RMSE,0.6887448365093296,False,2011-01-24,2011-01-25,2011-01-27
+purchase_log1p,boosted_7,RMSE,0.6874222486685517,False,2011-01-24,2011-01-25,2011-01-27
+purchase_log1p,boosted_15,RMSE,0.6881739441036486,False,2011-01-24,2011-01-25,2011-01-27
+purchase_log1p,two_part,RMSE,0.686975410088704,True,2011-01-24,2011-01-25,2011-01-27

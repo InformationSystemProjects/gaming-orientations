@@ -1,0 +1,17 @@
+model,n,prior_scale,max_rhat,min_bulk_ess,min_tail_ess,independent_batches,draws_per_batch,grid_expectation_difference
+as_coded_binary_unadjusted_EngagementIntention,284,1,1.000039,11765.573396,11462.515347,4,3000,0.0
+as_coded_binary_unadjusted_PurchaseIntention,284,1,1.000407,11464.21954,11529.610167,4,3000,6.661338147750939e-16
+as_coded_binary_adjusted_EngagementIntention,284,1,1.000463,11229.410939,11010.082916,4,3000,2.220446049250313e-16
+as_coded_binary_adjusted_PurchaseIntention,284,1,1.000575,11578.21329,11576.025598,4,3000,0.0
+as_coded_continuous_unadjusted_EngagementIntention,284,1,1.000379,11595.09014,11517.9238,4,3000,0.0
+as_coded_continuous_unadjusted_PurchaseIntention,284,1,1.000156,11879.930434,11762.407154,4,3000,2.220446049250313e-16
+as_coded_continuous_adjusted_EngagementIntention,284,1,1.000442,11337.082897,11001.021562,4,3000,2.220446049250313e-16
+as_coded_continuous_adjusted_PurchaseIntention,284,1,1.00043,11322.385667,11013.366787,4,3000,2.220446049250313e-16
+played_last_month_binary_adjusted_EngagementIntention,256,1,1.000719,11801.831278,11347.281515,4,3000,0.0
+played_last_month_binary_adjusted_PurchaseIntention,256,1,1.000594,11371.22781,11492.260751,4,3000,0.0
+played_last_month_continuous_adjusted_EngagementIntention,256,1,1.000322,11119.535642,11362.112026,4,3000,1.1102230246251565e-16
+played_last_month_continuous_adjusted_PurchaseIntention,256,1,1.00043,11241.738711,11035.694495,4,3000,4.440892098500626e-16
+as_coded_double_prior_binary_adjusted_EngagementIntention,284,2,1.000438,11467.589618,11552.522725,4,3000,3.3306690738754696e-16
+as_coded_double_prior_binary_adjusted_PurchaseIntention,284,2,1.000212,11512.954365,10839.783056,4,3000,2.220446049250313e-16
+as_coded_without_spending_binary_adjusted_PurchaseIntention,284,1,1.000748,10797.300436,11164.563518,4,3000,2.220446049250313e-16
+as_coded_without_spending_continuous_adjusted_PurchaseIntention,284,1,1.000639,11564.193302,11245.353685,4,3000,2.220446049250313e-16

@@ -1,0 +1,43 @@
+representation,method,rmse,n,players
+A/C,ridge,4.549224966082333,13705,1166
+A/C,ridge_interactions,4.222145983973996,13705,1166
+A/C,two_part,4.486217043090653,13705,1166
+A/C,two_part_interactions,4.2182947347158954,13705,1166
+A/C,mean,4.977648647724116,13705,1166
+A/C,selected,4.2182947347158954,13705,1166
+DD-PCA-2,ridge,4.123208975085148,13705,1166
+DD-PCA-2,ridge_interactions,4.033872171559819,13705,1166
+DD-PCA-2,two_part,4.069268901290885,13705,1166
+DD-PCA-2,two_part_interactions,4.0121100065431206,13705,1166
+DD-PCA-2,mean,4.977648647724116,13705,1166
+DD-PCA-2,selected,4.0121100065431206,13705,1166
+History only,ridge,4.570592743926071,13705,1166
+History only,ridge_interactions,4.240066320255117,13705,1166
+History only,two_part,4.504167505903799,13705,1166
+History only,two_part_interactions,4.2372737854558915,13705,1166
+History only,mean,4.977648647724116,13705,1166
+History only,selected,4.2372737854558915,13705,1166
+A/C + native history,ridge,4.186760531374877,13705,1166
+A/C + native history,ridge_interactions,3.942235885303676,13705,1166
+A/C + native history,two_part,4.158829146521209,13705,1166
+A/C + native history,two_part_interactions,3.9502034118301497,13705,1166
+A/C + native history,mean,4.977648647724116,13705,1166
+A/C + native history,selected,3.942235885303676,13705,1166
+DD-PCA-2 + native history,ridge,3.953738050525371,13705,1166
+DD-PCA-2 + native history,ridge_interactions,3.883106868777516,13705,1166
+DD-PCA-2 + native history,two_part,3.9385126500812766,13705,1166
+DD-PCA-2 + native history,two_part_interactions,3.8713175652823257,13705,1166
+DD-PCA-2 + native history,mean,4.977648647724116,13705,1166
+DD-PCA-2 + native history,selected,3.8713175652823257,13705,1166
+Native history only,ridge,4.186159530587807,13705,1166
+Native history only,ridge_interactions,3.9491654455311647,13705,1166
+Native history only,two_part,4.158243887443758,13705,1166
+Native history only,two_part_interactions,3.9594703241854767,13705,1166
+Native history only,mean,4.977648647724116,13705,1166
+Native history only,selected,3.9491654455311647,13705,1166
+A/C + DD-PCA-2 + native history,ridge,3.9470549670486306,13705,1166
+A/C + DD-PCA-2 + native history,ridge_interactions,3.866444568450794,13705,1166
+A/C + DD-PCA-2 + native history,two_part,3.9233204951931664,13705,1166
+A/C + DD-PCA-2 + native history,two_part_interactions,3.8545382360858156,13705,1166
+A/C + DD-PCA-2 + native history,mean,4.977648647724116,13705,1166
+A/C + DD-PCA-2 + native history,selected,3.8545382360858156,13705,1166
