@@ -3,4 +3,4 @@ import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from reproduce import main
 if __name__=='__main__':
-    for task in (['checks'] if '--refit' in sys.argv else ['verify']):main(task)
+    for task in (['estimates'] if '--refit' in sys.argv else ['verify']):main(task)

@@ -71,7 +71,7 @@ def run(n):
  for term,v in vals.items():rows.append([n,len(y),len(set(g)),term,v.mean(),*np.quantile(v,[.025,.975]),(v>0).mean(),di.loc[term,'r_hat'],di.loc[term,'ess_bulk'],gap,4,v.shape[1]])
  result=pd.DataFrame(rows,columns='model n players term estimate lo hi p_positive rhat ess grid_gap chains draws'.split())
  if n in {'base_play','main_play','base_buy','main_buy','mod_buy','main_convert','main_amount'}:
-  # Table 7 stars use empirical equal-tailed intervals, including for paired differences.
+  # Table 4 stars use empirical equal-tailed intervals, including for paired differences.
   for level in (90,99):
    q=(100-level)/200
    result[[f'lo{level}',f'hi{level}']]=np.array([np.quantile(v,[q,1-q]) for v in vals.values()])

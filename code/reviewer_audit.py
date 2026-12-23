@@ -44,12 +44,31 @@ def uncolor(text):
     return re.sub(r'\\textcolor\{red\}\{([^{}]*)\}', r'\1', text)
 
 s=uncolor(documents['main'])
+descriptives=uncolor(a).split('Table A2a. ',1)[1].split(r'\end{tabular}',1)[0]
 labels=['Engagement','Logged purchase','Purchase incidence','Log gameplay intensity','Agentic indicator','Communal indicator','Agentic score','Communal score','Past login','Fatigue','Past purchase','Multiplayer','Male avatar','Log tenure']
 d=pd.read_csv(o/'variables.csv',index_col=0)
 assert len(labels)==len(d)
 for label,values in zip(labels,d[['mean','std','min','max']].values):
     expected=label+' & '+' & '.join(f'{x:.3f}' if abs(x)>.0005 else '0.000' for x in values)
-    assert expected in s,expected
+    assert expected in descriptives,expected
+sample_sizes=pd.read_csv(o/'sample_sizes.csv',index_col='sample')
+a2=uncolor(a).split('Table A2. ',1)[1].split('Table A2a. ',1)[0]
+for key,label in [('players','Players in analysis samples'),('days','Player-days in analysis samples')]:
+    counts=[f'{sample_sizes.at[sample,key]:,}' for sample in ('eligible','main','remainder','2018')]
+    assert ' & '.join([label]+counts) in a2, (label,counts)
+for sample in ('forecast','main and forecast'):
+    assert f"{sample_sizes.at[sample,'players']:,}" in a2
+evidence=pd.read_csv(o/'observed.csv').set_index(['outcome','score'])
+assert evidence.index.is_unique and len(evidence)==6
+paragraph=s.split(r'\textbf{Model-free Evidence.}',1)[1].split(r'\textbf{Hierarchical Bayesian Model.}',1)[0]
+for outcome,label in [('played','Engagement and continuous score'),('purchase_amount_raw','Spending in RMB and score'),('purchase_log1p','Logged purchase and score')]:
+    row=uncolor(a).split(label+' & ',1)[1].split(r'\\',1)[0].split(' & ')
+    for j,key in enumerate(('PCA0_7d','PCA1_7d')):
+        stat=evidence.loc[(outcome,key)]
+        ci=f'[{stat.lo:.3f}, {stat.hi:.3f}]'
+        assert f'{stat.r:.3f} {ci}' == row[j].strip(),(outcome,key)
+        assert f'$r={stat.r:.3f}$, 95\\% CI $'+ci+'$' in paragraph,(outcome,key)
+print('Verified the Table A2 analysis samples and six player-bootstrap intervals in Section 4.4 and Table A17.')
 for name,row in pd.read_csv(o/'theory_loadings.csv',index_col=0).iterrows():
     line=next(line for line in s.splitlines() if name+' Seq.' in line)
     assert all(f'{x:.3f}' in line for x in row),name
@@ -112,13 +131,13 @@ def check_row(doc,label,case,keys):
 for name in ['main','response']:
     for label,keys in [('Agentic',['A_eng','A_buy']),('Communal',['C_eng','C_buy']),('Predicted difference',['H1','H2']),(r'Agentic $\times$ multiplayer',['','AM']),(r'Communal $\times$ multiplayer',['','CM']),('Interaction difference',['','CM-AM']),('Intercept',['eng_intercept','buy_intercept']),('Residual SD',['eng_sd','buy_sd'])]:
         check_row(documents[name],label,'theory_wide',keys)
-for label,case in [('Table 8','theory_wide'),('Narrower priors','theory'),('2011 prior centers','theory_history'),('Both intentions moderated','wide'),('Quadratic log SD','theory_curve')]:
+for label,case in [('Table 5','theory_wide'),('Narrower priors','theory'),('2011 prior centers','theory_history'),('Both intentions moderated','wide'),('Quadratic log SD','theory_curve')]:
     check_row(documents['appendix'],label,case,['H1','H2','CM','CM-AM'])
-print('VT2: verified Table 8 in the manuscript and response, plus all five A33 moderation rows.')
+print('VT2: verified Table 5 in the manuscript and response, plus all five A33 moderation rows.')
 
 
 # Verify the complete table, including the terms omitted in the two base specifications.
-def check_table7():
+def check_table4():
     body=documents['main'].split(r'\label{tab:main-results}',1)[1].split(r'\end{table}',1)[0]
     cases=['base_play','main_play','base_buy','main_buy','mod_buy','main_convert','main_amount']
     labels={
@@ -158,8 +177,8 @@ def check_table7():
         assert found==allowed,(model,found^allowed)
         assert all(label in rows for label in ['WAIC','Players','Player-days'])
     assert checked==70,checked
-    print(f'Table 7: {checked} estimates, intervals and stars, plus WAIC and sample sizes in all seven models.')
-check_table7()
+    print(f'Table 4: {checked} estimates, intervals and stars, plus WAIC and sample sizes in all seven models.')
+check_table4()
 
 # Check the broader illustrative rules separately from the rules retained for scoring.
 from reproduce import locate

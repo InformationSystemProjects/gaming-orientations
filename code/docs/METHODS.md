@@ -29,7 +29,7 @@ Run `python reproduce.py prediction` to reproduce the forecasts. In `output/2026
 
 Each posterior file lists sample sizes, paired contrasts, equal-tail 95% credible intervals, bulk effective sample sizes and R-hat. The contrast is Agentic minus Communal for play and Communal minus Agentic for purchase. Interaction is the Communal slope change minus the Agentic slope change. The four chains retain 800 draws each for binary models and 2,000 each for Gaussian models. sampling.py integrates player effects and uses conditional regression draws for Gaussian outcomes. The one- and three-day checks uses a separate proposal near the lower boundary of player variation. Window and threshold checks use marginal likelihood and approximate intervals. Forecast differences use resampling by player.
 
-Table 5 uses the stored theory projection. The data-driven benchmark loadings in output/2026/pca_loadings.csv are a separate analysis. Results for survey checks, including their own sampler diagnostics, are in output/2026/vt2, output/2026/round3 and output/2026/supplement.csv. Appendix exhibit identifiers retain the review correspondence numbering.
+Table 3 uses the stored theory projection. The data-driven benchmark loadings in output/2026/pca_loadings.csv are a separate analysis. Results for survey checks, including their own sampler diagnostics, are in output/2026/vt2, output/2026/round3 and output/2026/supplement.csv. Appendix exhibit identifiers retain the review correspondence numbering.
 
 
 ## Lagged engagement
@@ -44,13 +44,13 @@ overlap balances past histories within profiles. both_modes_in_prior_week requir
 
 Method references include Yang et al. (2021), https://doi.org/10.1002/sim.9029 and Semenova and Chernozhukov (2021), https://dspace.mit.edu/entities/publication/19d10f72-967d-4ae5-9f8a-0aab56204825.
 
-## Validation Test 2 (Table 8 and Table A33)
+## Validation Test 2 (Table 5 and Table A33)
 
 Run python reproduce.py survey after setup. The VT2 task reads VT2.csv and retains 284 of 417 respondents. The primary fit uses survey data alone. The historical sensitivity also reads the distributed 2011 summaries variables.csv, engaged.csv, posterior/main_play.csv and posterior/mod_buy.csv. Rerun estimates and checks first if regenerating those summaries.
 
 The six standardized ratings load on two correlated factors with positive loadings and unit conditional variances. Factor means and the two intentions depend on standardized usual play mode (1 for solo to 7 for multiplayer) and five standardized controls. Both intention equations include both orientations. The purchase equation includes both interactions with mode. Conditional outcome errors may correlate and their log standard deviations vary linearly with mode. The latent factors are integrated analytically. The model treats seven-point responses as approximately continuous.
 
-The Table 8 specification (theory_wide) uses independent normal priors with mean 4 and SD 2 for intercepts, mean zero and SD 2 for orientation slopes and interactions, and mean zero and SD 1 for other regression coefficients. Log SD trends have SD 0.35. Loadings and item error SDs have half-normal priors of scale 1, and outcome residual SDs at mean mode have scale 2. Both correlation matrices have LKJ(2) priors. Each fit uses four Hamiltonian Monte Carlo chains with 600 warmup iterations per chain. The retained draws per chain are listed in checks.csv. The sampler checks its gradient numerically before each fit.
+The Table 5 specification (theory_wide) uses independent normal priors with mean 4 and SD 2 for intercepts, mean zero and SD 2 for orientation slopes and interactions, and mean zero and SD 1 for other regression coefficients. Log SD trends have SD 0.35. Loadings and item error SDs have half-normal priors of scale 1, and outcome residual SDs at mean mode have scale 2. Both correlation matrices have LKJ(2) priors. Each fit uses four Hamiltonian Monte Carlo chains with 600 warmup iterations per chain. The retained draws per chain are listed in checks.csv. The sampler checks its gradient numerically before each fit.
 
 In output/2026/vt2/results.csv, H1 is the engagement slope difference A minus C. H2 is the purchase difference C minus A at mean mode. CM and CM-AM test the communal interaction and its difference from the agentic interaction. Intervals are equal-tail 95% posterior intervals of draw-wise contrasts. For joint, Ppositive is the fraction of draws satisfying all four inequalities.
 

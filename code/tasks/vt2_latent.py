@@ -1,4 +1,4 @@
-"""Table 8 and A33. Exact Gaussian factor integration and preconditioned HMC.
+"""Table 5 and A33. Exact Gaussian factor integration and preconditioned HMC.
 The seven mode groups have different covariance matrices. Their cross-products
 suffice for the likelihood. No respondent-level factor scores are plugged in.
 """
@@ -131,7 +131,7 @@ def sample(job):
   chain=np.array(chain);chain[:,19:21]=0
  return [case,seed,eps,np.mean(acc),div],np.asarray(chain)
 
-# First four tests correspond to the four comparisons in Table 8.
+# First four tests correspond to the four comparisons in Table 5.
 def report(case,x):
  import arviz as az
  A,B,C,D,E,F,G,H=x[:,:,15:23].transpose(2,0,1)

@@ -37,10 +37,10 @@ If you have the manuscript sources, you can run the optional document check with
 
     python reviewer_audit.py "/path/to/manuscript"
 
-The check reads `main.tex`, `appendix.tex` and `response.tex` from the supplied directory and compares the reported estimates and intervals with the saved results. The two plot files are in [output/2026](output/2026/).
+The check reads `main.tex`, `appendix.tex` and `response.tex` from the supplied directory and compares the reported estimates and intervals with the saved results. See [sample sizes](output/2026/sample_sizes.csv) and [descriptive statistics](output/2026/variables.csv) for Tables A2 and A2a, and [model-free correlations and confidence intervals](output/2026/observed.csv) for Section 4.4 and Table A17. Tables 1, 2 and A13a summarize theory, study design and prior research. The two plot files are in [output/2026](output/2026/).
 
 For Table A6, [daily team play](docs/METHODS.md#table-a6--daily-team-play-in-2018) uses the largest team in a round on the focal day. The [sample counts](output/2026/mode2018.csv) distinguish days with a recorded team, days with other recorded rounds and days without round records.
 
 ## Scope
 
-See [methods](docs/METHODS.md) and [Server 1](server1_provenance/README.md). Replication starts with the cleaned panel and input measurement summaries. Table 4 source-log totals, original database exclusions, fielded questionnaires, prior submissions and conceptual illustrations require historical materials. See [sample counts](output/2026/sample_sizes.csv) for the analysis panel, forecasts and later cohort. The 20,000-player forecast sample shares 1,173 players with the main panel. Its validation split is by date. The survey dictionary reproduces the original recalled episodes. The field dictionary supplies the rules for Table A9 and the survey sensitivity in Table A23.
+See [methods](docs/METHODS.md) and [Server 1](server1_provenance/README.md). Replication starts with the cleaned panel and input measurement summaries. Table A2 source-log totals, original database exclusions, fielded questionnaires, prior submissions and conceptual illustrations require historical materials. See [sample counts](output/2026/sample_sizes.csv) for the analysis panel, forecasts and later cohort. The 20,000-player forecast sample shares 1,173 players with the main panel. Its validation split is by date. The survey dictionary reproduces the original recalled episodes. The field dictionary supplies the rules for Table A9 and the survey sensitivity in Table A23.
