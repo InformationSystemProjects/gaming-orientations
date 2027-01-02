@@ -1,0 +1,27 @@
+﻿field,fielded_chinese,english_translation
+LastPlayDate,1、你最近一次玩MMORPG超过30分钟是哪一天？,On what date did you most recently play an MMORPG for more than 30 minutes?
+GameTitle,2、哪个MMORPG游戏？,Which MMORPG did you play?
+PlayStart,3、这次游玩是什么时间开始的？,What time did this play session start?
+PlayEnd,4、这次游玩是什么时间结束的？,What time did this play session end?
+PlayLocation,5、这次游玩中，您是在哪里进行的？,Where did you play during the session?
+PlayPartner,6、这次游玩中，您主要是和谁一起玩或互动？,Who did you mainly play or interact with during the session?
+Act1,7、请按照时间顺序回忆：在这一次游戏中，依次做过哪些行为（可自行添加行，顺序尽可能真实）—1(主要行为),Recall your activities in chronological order. Add rows as needed and keep the order as accurate as possible. First main activity.
+Act2,7、2(主要行为),Main activity 2
+Act3,7、3(主要行为),Main activity 3
+Act4,7、4(主要行为),Main activity 4
+Act5,7、5(主要行为),Main activity 5
+Act6,7、6(主要行为),Main activity 6
+Act7,7、7(主要行为),Main activity 7
+Act8,7、8(主要行为),Main activity 8
+Act9,7、9(主要行为),Main activity 9
+Act10,7、10(主要行为),Main activity 10
+MemoryClarity,8、您对上述经历的记忆清晰度如何？,How clearly do you remember this experience?
+A1Strength,9、在这个游戏中，请问以下因素多大程度重要（1=非常不重要；4=一般；7=非常重要；请有所区分，切勿填写相同分值）：—个人实力,Personal competence
+A2Independence,9、独当一面,Being able to act independently
+A3Efficiency,9、行动效率,Efficiency in taking action
+C1Friendliness,9、对人友好,Being friendly to others
+C2Helpfulness,9、乐于助人,Being willing to help others
+C3Connection,9、社交联系,Social connection
+SelfOtherFocus,10、在这个游戏中，您多大程度关注个人或他人感受？,"In this game, to what extent do you focus on your own or others' experiences?"
+Engage,11、您未来一周还会继续游玩这个游戏的意愿：,How willing are you to continue playing this game in the next week?
+Purchase,12、在此游戏中，是否愿意充值消费？,Are you willing to spend money in this game?

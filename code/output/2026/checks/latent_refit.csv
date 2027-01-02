@@ -1,0 +1,2 @@
+case,chains,retained,maxRhat,minBulk,minTail,warmup
+theory_wide,4,3000,1.001999148217828,1926.0286192540746,1162.1726594920945,1000

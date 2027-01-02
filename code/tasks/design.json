@@ -1,0 +1,115 @@
+{
+  "config": {
+    "analysis": {
+      "standardize_continuous_predictors": true
+    }
+  },
+  "spec": {
+    "temporal2011_engage_theory_ac": {
+      "model_id": "temporal2011_engage_theory_ac",
+      "outcome": "played",
+      "family": "bernoulli",
+      "predictors": [
+        "PCA0_Bi_7d",
+        "PCA1_Bi_7d"
+      ],
+      "player_controls": [
+        "male",
+        "log_tenure"
+      ],
+      "controls": [
+        "log_total_num_login_7d",
+        "log_total_num_fatigue_exhausted_7d",
+        "log_total_num_purchases_7d"
+      ],
+      "sample_filter": null
+    },
+    "temporal2011_purchase_theory_ac": {
+      "model_id": "temporal2011_purchase_theory_ac",
+      "outcome": "purchase_log1p",
+      "family": "normal",
+      "predictors": [
+        "PCA0_Bi_7d",
+        "PCA1_Bi_7d"
+      ],
+      "player_controls": [
+        "male",
+        "log_tenure"
+      ],
+      "controls": [
+        "log_total_num_login_7d",
+        "log_total_num_fatigue_exhausted_7d",
+        "log_total_num_purchases_7d"
+      ],
+      "sample_filter": "played == 1"
+    },
+    "temporal2011_engagement_intensity_theory_ac": {
+      "model_id": "temporal2011_engagement_intensity_theory_ac",
+      "outcome": "log_EngageInt",
+      "family": "normal",
+      "predictors": [
+        "PCA0_Bi_7d",
+        "PCA1_Bi_7d"
+      ],
+      "player_controls": [
+        "male",
+        "log_tenure"
+      ],
+      "controls": [
+        "log_total_num_login_7d",
+        "log_total_num_fatigue_exhausted_7d",
+        "log_total_num_purchases_7d"
+      ],
+      "sample_filter": null
+    },
+    "temporal2011_conversion_theory_ac": {
+      "model_id": "temporal2011_conversion_theory_ac",
+      "outcome": "conversion",
+      "family": "bernoulli",
+      "predictors": [
+        "PCA0_Bi_7d",
+        "PCA1_Bi_7d"
+      ],
+      "player_controls": [
+        "male",
+        "log_tenure"
+      ],
+      "controls": [
+        "log_total_num_login_7d",
+        "log_total_num_fatigue_exhausted_7d",
+        "log_total_num_purchases_7d"
+      ],
+      "sample_filter": "played == 1"
+    },
+    "transfer2018_engage_theory_ac": {
+      "model_id": "transfer2018_engage_theory_ac",
+      "outcome": "played",
+      "family": "bernoulli",
+      "predictors": [
+        "PCA0_Bi_7d",
+        "PCA1_Bi_7d"
+      ],
+      "player_controls": [],
+      "controls": [
+        "log_total_num_login_7d",
+        "log_total_num_purchases_7d"
+      ],
+      "sample_filter": null
+    },
+    "transfer2018_purchase_theory_ac": {
+      "model_id": "transfer2018_purchase_theory_ac",
+      "outcome": "purchase_log1p",
+      "family": "normal",
+      "predictors": [
+        "PCA0_Bi_7d",
+        "PCA1_Bi_7d"
+      ],
+      "player_controls": [],
+      "controls": [
+        "log_total_num_login_7d",
+        "log_total_num_purchases_7d"
+      ],
+      "sample_filter": "played == 1"
+    }
+  }
+}

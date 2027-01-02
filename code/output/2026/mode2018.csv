@@ -1,0 +1,4 @@
+model,source,reference,days,players,team_days,observed_other_days,no_event_days
+later_mod_buy,round_team_max,all,13772,1166,4670,4801,4301
+later_split_mod_buy,round_team_max,separate,13772,1166,4670,4801,4301
+later_observed_mod_buy,round_team_max,observed,9471,1070,4670,4801,0
